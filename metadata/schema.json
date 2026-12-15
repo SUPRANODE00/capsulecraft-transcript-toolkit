@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Geographical parameter encapsulation (transcript metadata envelope)",
+  "type": "object",
+  "required": ["title", "source_url", "retrieved_on", "presence_signal"],
+  "properties": {
+    "title": {"type": "string"},
+    "source_url": {"type": "string", "format": "uri"},
+    "platform": {"type": "string"},
+    "published_on": {"type": ["string", "null"], "format": "date"},
+    "retrieved_on": {"type": "string", "format": "date"},
+    "presence_signal": {"enum": ["PRESENT", "CACHED", "SIMULATED", "UNAVAILABLE"]},
+    "state_in_absence": {"type": "string", "description": "What was missing, unclear, or unverifiable. Never guess it."},
+    "geography": {
+      "type": "object",
+      "description": "Coarse public context only. No street addresses or private locations.",
+      "properties": {
+        "city": {"type": "string"},
+        "region": {"type": "string"},
+        "country": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "consent": {"enum": ["owner-public", "owner-supplied", "unknown"]},
+    "interpretation_label": {"const": "creative brainstorming, not evidence"}
+  },
+  "additionalProperties": false
+}

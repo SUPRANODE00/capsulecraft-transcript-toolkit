@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capsulecraft Transcript Toolkit</title>
+<style>
+:root{--bg:#0a0a0c;--panel:#14141a;--violet:#8a2be2;--emerald:#00ff7f;--text:#f2f2f5;--muted:#b9b9c4}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header{padding:3rem 1.25rem 2rem;text-align:center;background:radial-gradient(60rem 24rem at 50% -8rem,rgba(138,43,226,.45),transparent)}
+h1{margin:.2rem 0;font-size:clamp(1.8rem,5vw,3rem)}h2{color:var(--emerald);margin-top:2.2rem}
+.tag{color:var(--muted);max-width:44rem;margin:0 auto}
+main{max-width:56rem;margin:0 auto;padding:0 1.25rem 3rem}
+.card{background:var(--panel);border:1px solid #26262f;border-radius:14px;padding:1.1rem 1.25rem;margin:1rem 0}
+pre{background:#050507;border:1px solid #26262f;border-radius:10px;padding:1rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+code{color:var(--emerald)}
+button{background:var(--violet);color:#fff;border:0;border-radius:999px;padding:.55rem 1.1rem;cursor:pointer;font-weight:600}
+button:focus-visible,a:focus-visible{outline:3px solid var(--emerald);outline-offset:2px}
+a{color:#c9a7ff}.small{color:var(--muted);font-size:.92rem}
+ol li{margin:.5rem 0}
+</style>
+</head>
+<body>
+<header>
+<p class="small">D3M13N 𖤐 CAPSULECRAFT · Erik Ivan Rivera</p>
+<h1>Capsulecraft Transcript Toolkit</h1>
+<p class="tag">Volunteers collect and clean transcripts of Erik's own public videos and posts, attach source metadata, and run a labelled symbolic-interpretation prompt chain. Interpretations are creative brainstorming, not evidence.</p>
+</header>
+<main>
+<section class="card">
+<h2>1. Get the captions</h2>
+<pre id="fetch">yt-dlp --write-auto-subs --skip-download --sub-langs en -o "%(playlist_index)s-%(title)s" "https://www.youtube.com/playlist?list=PLjiwO3ibGgPsfiwe4gR4o5SO-OrLK22S3"</pre>
+<button data-copy="fetch">Copy command</button>
+</section>
+<section class="card">
+<h2>2. Clean with cat · sed · awk</h2>
+<pre id="clean">cat captions.vtt | sed -e '/^WEBVTT/d' -e '/--&gt;/d' -e '/^[0-9]*$/d' -e 's/&lt;[^&gt;]*&gt;//g' | awk 'NF &amp;&amp; $0!=prev {print; prev=$0}' &gt; transcript.txt</pre>
+<button data-copy="clean">Copy command</button>
+<p class="small">cat reads the file, sed strips timestamps and markup, awk drops blank and repeated lines. Works in Termux or any terminal.</p>
+</section>
+<section class="card">
+<h2>3. Three-step prompt chain</h2>
+<ol>
+<li>Interpret the following copy/paste into symbolic and metaphorical concepts.</li>
+<li>Interpret into architectural developer dialects.</li>
+<li>Show me the source code scripts with instructions to create a training module strategy, or repository potentials to advocate the details in the description.</li>
+</ol>
+<p class="small">Then run reviewed code in MATLAB console, Termux, a terminal, or browser developer tools. Read generated code line by line first; test in a throwaway folder.</p>
+</section>
+<section class="card">
+<h2>Symbolic architecture</h2>
+<p><strong>Geographical parameter encapsulation</strong> is the metadata envelope (coarse city/region only). The <strong>side-attached endpoint</strong> is a sidecar notes file holding the <strong>state-in-absence</strong> — what is missing or unverified — beside the untouched transcript. <strong>Presence-signal</strong> labels each source PRESENT, CACHED, SIMULATED, or UNAVAILABLE. Nothing simulated is presented as live.</p>
+</section>
+<section class="card">
+<h2>Volunteer rules</h2>
+<ul>
+<li>Only Erik Ivan Rivera's own public videos and posts.</li>
+<li>No personal information about any individual; no contacting or accusing named people.</li>
+<li>Official records only from official court/clerk sites.</li>
+<li>Every AI interpretation labelled “creative brainstorming, not evidence.”</li>
+</ul>
+<p><a href="https://github.com/SUPRANODE00/capsulecraft-transcript-toolkit">Repository on GitHub</a> · <a href="https://github.com/SUPRANODE00/capsulecraft-transcript-toolkit/blob/main/CONTRIBUTING.md">Contributing guide</a></p>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.dataset.copy).innerText;
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';});}
+  });
+});
+</script>
+</body>
+</html>
