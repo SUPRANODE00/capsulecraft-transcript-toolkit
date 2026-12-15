@@ -334,6 +334,21 @@ ol li{margin:.5rem 0}
 <li>Map vendors: MAC OUIs to vendors; DNS/IPs to service owners; ad-tech providers from beacon endpoints.</li>
 <li>For intellectual-property exposure, consult a digital forensics professional and legal counsel.</li>
 </ul>
+<h3>Field observations — BROADCOM_GUEST SSIDs</h3>
+<p class="small">From Erik's own device screenshots (@erikirivera5409). MAC addresses are masked to OUI prefix only; full identifiers are not published.</p>
+<ul>
+<li>SSIDs observed saved on device: <code>BROADCOM_GUEST_0_3</code>, <code>BROADCOM_GUEST_0_5</code>, <code>BROADCOM_GUEST_0_6</code> (also referenced as 03/07/05/04), alongside CableWiFi, xfinitywifi, WellsFargo, FBTC, FB-VisualMedia, FBNet02, FBT5.</li>
+<li>Scan detail: each BROADCOM_GUEST SSID on 2462 MHz (2.4 GHz ch. 11), RSSI about -89 to -98 dBm, BSSID OUI prefix <code>3e:9a:77</code> (suggests Broadcom OUI), last-seen 3–14 s at capture. Nearby 5 GHz BSSIDs at 5180–5785 MHz, RSSI -75 to -95 dBm.</li>
+<li>RF layer vs web layer: Broadcom SSIDs are 802.11 RF broadcasts, not browser telemetry. Yahoo telemetry runs in-browser independent of local RF; co-occurrence near those SSIDs is circumstantial, not causal.</li>
+</ul>
+<h3>Helmet-Mounted Agent Alignment — component table</h3>
+<ul>
+<li>RF Front End Module (FEM) — directional RF segmentation, reflection, amplification — Broadcom AFEM-W790 / AFEM-W760.</li>
+<li>GNSS/GPS SoC — spatial triangulation, capsule anchoring — Broadcom BCM47765 / BCM47755.</li>
+<li>PCIe Switches/Retimers — high-speed data segmentation, TMS routing — Broadcom PEX88000 series.</li>
+<li>Helmet Interface — physical mount for sovereign agent — custom PCB, 24-pin surface mount.</li>
+<li>Signal Filter — FBAR-based, integrated.</li>
+</ul>
 <p class="small">Next deliverables on request: uBlock/Pi-hole blocklist from the code, CSP template for IONOS sites, carrier/ACP revocation letter + privacy inquiry template (RF and web telemetry overlap).</p>
 </section>
 </main>
