@@ -42,6 +42,9 @@ ol li{margin:.5rem 0}
 <a href="#architecture">Architecture</a>
 <a href="#rules">Volunteer rules</a>
 <a href="#gallery">Gallery</a>
+<a href="#connect">Connect &amp; commentary</a>
+<a href="#lawyers">Lawyers</a>
+<a href="#statement">Statement</a>
 <a href="https://github.com/SUPRANODE00/capsulecraft-transcript-toolkit">GitHub</a>
 <a href="https://github.com/SUPRANODE00/capsulecraft-transcript-toolkit/releases/tag/v0.1.0">Release v0.1.0</a>
 </div>
@@ -130,6 +133,26 @@ ol li{margin:.5rem 0}
 <h3>Canva workspace</h3>
 <p>To build this biography into the Canva workspace, the specific Canva design must be identified first — by design name or Canva link. Starting-point design reference: <a href="https://canva.link/w8lazbjwzea43t6">canva.link/w8lazbjwzea43t6</a>. With the exact design reference, this structure can be adapted into the mobile-friendly SUPRASTAR / D3M13N 𖤐 CAPSULECRAFT interview site rather than a separate mockup. A richer biography — comprehensive biography, thematic analysis, CAPSULECRAFT mythology document, symbolic lexicon, creator profile, and worldbuilding bible — requires reading the actual Canva designs individually.</p>
 </section>
+<section class="card" id="connect">
+<h2>Developer connection &amp; commentary</h2>
+<p>Developers: reach Erik Ivan Rivera (D3M13N 𖤐 CAPSULECRAFT) live through the project channels — GitHub issues and pull requests are monitored as the active connection for collaboration, questions, and text discussion.</p>
+<p><a href="https://github.com/SUPRANODE00/capsulecraft-transcript-toolkit/issues">Open a GitHub issue</a> · <a href="https://github.com/SUPRANODE00/capsulecraft-transcript-toolkit/pulls">Pull requests</a> · <a href="https://github.com/SUPRANODE00/capsulecraft-transcript-toolkit/blob/main/COLLABORATION-EMAILS.md">Collaboration drafts</a></p>
+<label for="commentary"><strong>Commentary box</strong> — write your comment, then send it as a GitHub issue (opens GitHub with your text pre-filled; nothing is stored on this page).</label>
+<textarea id="commentary" rows="5" style="width:100%;margin:.6rem 0;background:#101016;color:var(--text);border:1px solid #2c2c38;border-radius:10px;padding:.7rem" placeholder="Your commentary, question, or collaboration offer…"></textarea>
+<button id="sendComment" style="background:var(--emerald);color:#04140c;border:0;border-radius:10px;padding:.65rem 1.1rem;font-weight:800;cursor:pointer">Send commentary via GitHub</button>
+<p class="small">Ground rules apply: public material only, no personal information about anyone, interpretations labelled creative brainstorming, not evidence.</p>
+</section>
+<section class="card" id="lawyers">
+<h2>Opportunity for lawyers</h2>
+<p>Legal counsel are invited to review and advise on this project: intellectual-property and licensing questions (MIT), publication and attribution, student-project compliance, and keeping public documentation clearly separated from unverified claims. Counsel interested in pro bono, advisory, or representation opportunities connected to D3M13N 𖤐 CAPSULECRAFT are welcome to make contact through the developer connection above.</p>
+</section>
+<section class="card" id="statement">
+<h2>Statement — national security, export control, and global potentials</h2>
+<p class="small">Erik's own statement of focus, published as opinion and symbolic framing — not verified findings, and not an accusation against any person or institution.</p>
+<p>This work is offered in the spirit of retribution through lawful, documented, public means — accountability by record, not by harm — addressed to the concerns of United States national security, and to the export-control frameworks of ITAR and the EAR, and to the United Nations, regarding the corona pandemic and its lasting consequences.</p>
+<p>It also carries the crown of third-world potentials: the claim that developers, students, and creators in developing nations hold unrealized capacity — capsules of origin, continuity, and sovereignty — that open collaboration, honest data-state labelling, and accessible tooling can help bring into the mesh.</p>
+<p>Any matter requiring official action belongs with the proper authorities and qualified legal counsel; this site documents, it does not adjudicate.</p>
+</section>
 </main>
 <script>
 document.querySelectorAll('[data-copy]').forEach(function(b){
@@ -144,6 +167,14 @@ var burger=document.getElementById('burger'),menu=document.getElementById('menu'
 burger.addEventListener('click',function(){var open=menu.classList.toggle('open');burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');});
 menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');burger.setAttribute('aria-expanded','false');});});
 document.addEventListener('click',function(e){if(!e.target.closest('.topbar')){menu.classList.remove('open');burger.setAttribute('aria-expanded','false');}});
+</script>
+<script>
+document.getElementById('sendComment').addEventListener('click',function(){
+var text=document.getElementById('commentary').value.trim();
+var title=encodeURIComponent('Commentary: '+(text.split('\n')[0].slice(0,80)||'website commentary'));
+var body=encodeURIComponent(text+'\n\n— sent from the Capsulecraft Transcript Toolkit website commentary box');
+window.open('https://github.com/SUPRANODE00/capsulecraft-transcript-toolkit/issues/new?title='+title+'&body='+body,'_blank');
+});
 </script>
 </body>
 </html>
