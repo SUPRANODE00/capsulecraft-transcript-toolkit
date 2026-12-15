@@ -59,6 +59,22 @@ ol li{margin:.5rem 0}
 <p class="tag">Volunteers collect and clean transcripts of Erik's own public videos and posts, attach source metadata, and run a labelled symbolic-interpretation prompt chain. Interpretations are creative brainstorming, not evidence.</p>
 </header>
 <main>
+<section class="card" id="music" style="padding:0;overflow:hidden">
+<div style="padding:1.25rem 1.25rem .75rem">
+<h2 style="margin:0">Music — shuffled playlist</h2>
+<p class="small">Looped autoplay (starts muted, as browsers require). Use the toggle to unmute and set volume.</p>
+<div style="display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin:.6rem 0">
+<button id="muteToggle" style="background:var(--emerald);color:#04140c;border:0;border-radius:10px;padding:.6rem 1.1rem;font-weight:800;cursor:pointer">🔇 Unmute</button>
+<label class="small" for="volume">Volume</label>
+<input id="volume" type="range" min="0" max="100" value="60" style="flex:1;min-width:140px">
+<button id="shuffleBtn" style="background:#1d1d26;color:var(--text);border:1px solid #3a3a46;border-radius:10px;padding:.6rem 1rem;font-weight:700;cursor:pointer">🔀 Shuffle &amp; next</button>
+</div>
+</div>
+<div style="width:100%;aspect-ratio:16/9;background:#000;border:3px solid #ff1a2e;box-shadow:0 0 18px 4px rgba(255,26,46,.85),0 0 55px 14px rgba(160,0,255,.45),inset 0 0 24px rgba(255,26,46,.55);border-radius:6px">
+<div id="ytplayer" style="width:100%;height:100%"></div>
+</div>
+<p class="small" style="padding:.75rem 1.25rem 1.25rem;margin:0"><a href="https://music.youtube.com/playlist?list=PLjiwO3ibGgPsLBv-BF6GQKnuNZSH_4rFb">Open playlist in YouTube Music</a></p>
+</section>
 <section class="card" id="captions">
 <h2>1. Get the captions</h2>
 <pre id="fetch">yt-dlp --write-auto-subs --skip-download --sub-langs en -o "%(playlist_index)s-%(title)s" "https://www.youtube.com/playlist?list=PLjiwO3ibGgPsfiwe4gR4o5SO-OrLK22S3"</pre>
@@ -99,6 +115,15 @@ ol li{margin:.5rem 0}
 <figure><img src="assets/d3m13n-capsulecraft-suprastar.jpg" alt="Erik Ivan Rivera in D3M13N Capsulecraft hooded outfit, aka SUPRASTAR, 12/2026" loading="lazy"><figcaption>D3M13N 𖤐 CAPSULECRAFT — aka “SUPRASTAR”, 12/2026</figcaption></figure>
 <figure><img src="assets/occult-neurological-experts-one.jpg" alt="Erik Ivan Rivera before Occult Neurological Experts ONE posters" loading="lazy"><figcaption>Occult Neurological Experts — ONE</figcaption></figure>
 <figure><img src="assets/satanic-temple-certificate-redacted.jpg" alt="The Satanic Temple Certificate of Membership for Erik I. Rivera - Lucio Starfellow, personal identifiers redacted" loading="lazy"><figcaption>The Satanic Temple — Certificate of Membership (identifiers redacted)</figcaption></figure>
+<figure><img src="assets/d3m13n-rooftop-dna-tower.jpg" alt="D3M13N CAPSULECRAFT rooftop — DNA helix tower" loading="lazy"><figcaption>D3M13N CAPSULECRAFT rooftop — DNA helix tower</figcaption></figure>
+<figure><img src="assets/d3m13n-rooftop-selfie-tower.jpg" alt="D3M13N CAPSULECRAFT rooftop — selfie tower" loading="lazy"><figcaption>D3M13N CAPSULECRAFT rooftop — selfie tower</figcaption></figure>
+<figure><img src="assets/houston-blacklight-satan-owl.jpg" alt="Houston Blacklight Satan — owl and capsule" loading="lazy"><figcaption>Houston Blacklight Satan — owl and capsule</figcaption></figure>
+<figure><img src="assets/houston-blacklight-saiyan.jpg" alt="Houston — Blacklight Saiyan" loading="lazy"><figcaption>Houston — Blacklight Saiyan</figcaption></figure>
+<figure><img src="assets/boaz-jachin-capitol-tree.jpg" alt="Boaz and Jachin — Capitol tree of life" loading="lazy"><figcaption>Boaz and Jachin — Capitol tree of life</figcaption></figure>
+<figure><img src="assets/lr-red-sigil.jpg" alt="L R red sigil" loading="lazy"><figcaption>L R red sigil</figcaption></figure>
+<figure><img src="assets/infernal-pillar-network-banner.jpg" alt="Houston Blacklight Satanist — D3M13N CAPSULECRAFT — The Infernal Pillar Network" loading="lazy"><figcaption>Houston Blacklight Satanist — D3M13N CAPSULECRAFT — The Infernal Pillar Network</figcaption></figure>
+<figure><img src="assets/houston-blacklight-satan-tshirt.jpg" alt="Houston Blacklight Satan t-shirt" loading="lazy"><figcaption>Houston Blacklight Satan t-shirt</figcaption></figure>
+<figure><img src="assets/houston-blacklight-satan-logo.jpg" alt="Houston Blacklight Satan logo" loading="lazy"><figcaption>Houston Blacklight Satan logo</figcaption></figure>
 </div>
 </section>
 <section class="card" id="claim-focus">
@@ -155,22 +180,6 @@ ol li{margin:.5rem 0}
 <p>This work is offered in the spirit of retribution through lawful, documented, public means — accountability by record, not by harm — addressed to the concerns of United States national security, and to the export-control frameworks of ITAR and the EAR, and to the United Nations, regarding the corona pandemic and its lasting consequences.</p>
 <p>It also carries the crown of third-world potentials: the claim that developers, students, and creators in developing nations hold unrealized capacity — capsules of origin, continuity, and sovereignty — that open collaboration, honest data-state labelling, and accessible tooling can help bring into the mesh.</p>
 <p>Any matter requiring official action belongs with the proper authorities and qualified legal counsel; this site documents, it does not adjudicate.</p>
-</section>
-<section class="card" id="music" style="padding:0;overflow:hidden">
-<div style="padding:1.25rem 1.25rem .75rem">
-<h2 style="margin:0">Music — shuffled playlist</h2>
-<p class="small">Looped autoplay (starts muted, as browsers require). Use the toggle to unmute and set volume.</p>
-<div style="display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin:.6rem 0">
-<button id="muteToggle" style="background:var(--emerald);color:#04140c;border:0;border-radius:10px;padding:.6rem 1.1rem;font-weight:800;cursor:pointer">🔇 Unmute</button>
-<label class="small" for="volume">Volume</label>
-<input id="volume" type="range" min="0" max="100" value="60" style="flex:1;min-width:140px">
-<button id="shuffleBtn" style="background:#1d1d26;color:var(--text);border:1px solid #3a3a46;border-radius:10px;padding:.6rem 1rem;font-weight:700;cursor:pointer">🔀 Shuffle &amp; next</button>
-</div>
-</div>
-<div style="width:100%;aspect-ratio:16/9;background:#000;border:3px solid #ff1a2e;box-shadow:0 0 18px 4px rgba(255,26,46,.85),0 0 55px 14px rgba(160,0,255,.45),inset 0 0 24px rgba(255,26,46,.55);border-radius:6px">
-<div id="ytplayer" style="width:100%;height:100%"></div>
-</div>
-<p class="small" style="padding:.75rem 1.25rem 1.25rem;margin:0"><a href="https://music.youtube.com/playlist?list=PLjiwO3ibGgPsLBv-BF6GQKnuNZSH_4rFb">Open playlist in YouTube Music</a></p>
 </section>
 <section class="card" id="projects">
 <h2>Navigation complex — all projects</h2>
