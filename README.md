@@ -66,3 +66,10 @@ Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT.
 ## Reason of claim and focus
 
 The MaHaBone presentation is the reason of claim and focus for this project: https://muse.ai/s/mahabone-oxq6xmkyix0xdyxw/4r3HZJQD_DZ8F7pre9h1w22uJeE2g6lk6P8IgIUxYfA
+
+## Discovery tags
+
+`capsulecraft` · `d3m13n` · `transcript` · `captions` · `yt-dlp` · `volunteer` · `open-source` · `houston` · `blacklight` · `zenith-axis` · `z-status-wardrobe` · `metadata` · `prompt-chain` · `termux` · `gallery` · `wardrobe` · `houston-satanic-council`
+
+HoustonSatanicCouncil.com (owner: Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT) is under construction and routes to https://houstonsataniccouncil.macaly.app/
+
