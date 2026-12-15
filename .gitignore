@@ -1,0 +1,4 @@
+# Raw caption downloads stay local; cleaned transcripts are submitted deliberately.
+*.vtt
+*.srt
+captions/
