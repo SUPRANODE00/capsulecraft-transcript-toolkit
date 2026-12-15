@@ -62,3 +62,7 @@ See `CONTRIBUTING.md`. In short: only Erik's own public material, no personal in
 ## Attribution
 
 Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT.
+
+## Reason of claim and focus
+
+The MaHaBone presentation is the reason of claim and focus for this project: https://muse.ai/s/mahabone-oxq6xmkyix0xdyxw/4r3HZJQD_DZ8F7pre9h1w22uJeE2g6lk6P8IgIUxYfA
