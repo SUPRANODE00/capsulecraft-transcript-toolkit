@@ -42,6 +42,7 @@ ol li{margin:.5rem 0}
 <a href="#architecture">Architecture</a>
 <a href="#rules">Volunteer rules</a>
 <a href="#gallery">Gallery</a>
+<a href="#music">Music</a>
 <a href="#connect">Connect &amp; commentary</a>
 <a href="#lawyers">Lawyers</a>
 <a href="#statement">Statement</a>
@@ -153,6 +154,22 @@ ol li{margin:.5rem 0}
 <p>It also carries the crown of third-world potentials: the claim that developers, students, and creators in developing nations hold unrealized capacity — capsules of origin, continuity, and sovereignty — that open collaboration, honest data-state labelling, and accessible tooling can help bring into the mesh.</p>
 <p>Any matter requiring official action belongs with the proper authorities and qualified legal counsel; this site documents, it does not adjudicate.</p>
 </section>
+<section class="card" id="music" style="padding:0;overflow:hidden">
+<div style="padding:1.25rem 1.25rem .75rem">
+<h2 style="margin:0">Music — shuffled playlist</h2>
+<p class="small">Looped autoplay (starts muted, as browsers require). Use the toggle to unmute and set volume.</p>
+<div style="display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin:.6rem 0">
+<button id="muteToggle" style="background:var(--emerald);color:#04140c;border:0;border-radius:10px;padding:.6rem 1.1rem;font-weight:800;cursor:pointer">🔇 Unmute</button>
+<label class="small" for="volume">Volume</label>
+<input id="volume" type="range" min="0" max="100" value="60" style="flex:1;min-width:140px">
+<button id="shuffleBtn" style="background:#1d1d26;color:var(--text);border:1px solid #3a3a46;border-radius:10px;padding:.6rem 1rem;font-weight:700;cursor:pointer">🔀 Shuffle &amp; next</button>
+</div>
+</div>
+<div style="width:100%;aspect-ratio:16/9;background:#000">
+<div id="ytplayer" style="width:100%;height:100%"></div>
+</div>
+<p class="small" style="padding:.75rem 1.25rem 1.25rem;margin:0"><a href="https://music.youtube.com/playlist?list=PLjiwO3ibGgPsLBv-BF6GQKnuNZSH_4rFb">Open playlist in YouTube Music</a></p>
+</section>
 </main>
 <script>
 document.querySelectorAll('[data-copy]').forEach(function(b){
@@ -174,6 +191,38 @@ var text=document.getElementById('commentary').value.trim();
 var title=encodeURIComponent('Commentary: '+(text.split('\n')[0].slice(0,80)||'website commentary'));
 var body=encodeURIComponent(text+'\n\n— sent from the Capsulecraft Transcript Toolkit website commentary box');
 window.open('https://github.com/SUPRANODE00/capsulecraft-transcript-toolkit/issues/new?title='+title+'&body='+body,'_blank');
+});
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+var ytPlayer;
+function onYouTubeIframeAPIReady(){
+  ytPlayer=new YT.Player('ytplayer',{
+    width:'100%',height:'100%',
+    playerVars:{listType:'playlist',list:'PLjiwO3ibGgPsLBv-BF6GQKnuNZSH_4rFb',autoplay:1,mute:1,loop:1,rel:0,playsinline:1},
+    events:{onReady:function(e){
+      e.target.setShuffle(true);
+      e.target.setLoop(true);
+      e.target.mute();
+      e.target.setVolume(60);
+      e.target.playVideo();
+    }}
+  });
+}
+var muteBtn=document.getElementById('muteToggle');
+muteBtn.addEventListener('click',function(){
+  if(!ytPlayer||!ytPlayer.isMuted)return;
+  if(ytPlayer.isMuted()){ytPlayer.unMute();ytPlayer.setVolume(document.getElementById('volume').value);muteBtn.textContent='🔊 Mute';}
+  else{ytPlayer.mute();muteBtn.textContent='🔇 Unmute';}
+});
+document.getElementById('volume').addEventListener('input',function(){
+  if(!ytPlayer||!ytPlayer.setVolume)return;
+  ytPlayer.setVolume(this.value);
+  if(this.value>0&&ytPlayer.isMuted()){ytPlayer.unMute();muteBtn.textContent='🔊 Mute';}
+});
+document.getElementById('shuffleBtn').addEventListener('click',function(){
+  if(!ytPlayer||!ytPlayer.setShuffle)return;
+  ytPlayer.setShuffle(true);ytPlayer.nextVideo();
 });
 </script>
 </body>
