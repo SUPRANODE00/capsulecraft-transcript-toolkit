@@ -50,6 +50,7 @@ ol li{margin:.5rem 0}
 <a href="#mature">Mature (18+)</a>
 <a href="#connect">Connect &amp; commentary</a>
 <a href="#lawyers">Lawyers</a>
+<a href="#evidence-forensics">Evidence &amp; forensics</a>
 <a href="#statement">Statement</a>
 <a href="https://github.com/SUPRANODE00/capsulecraft-transcript-toolkit">GitHub</a>
 <a href="https://github.com/SUPRANODE00/capsulecraft-transcript-toolkit/releases/tag/v0.1.0">Release v0.1.0</a>
@@ -294,6 +295,46 @@ ol li{margin:.5rem 0}
 <p>Domain owner: <strong>Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT</strong>.</p>
 <p>HoustonSatanicCouncil.com is <strong>under construction</strong>. Until the domain deployment is complete, route to the live build:</p>
 <p><a href="https://houstonsataniccouncil.macaly.app/">houstonsataniccouncil.macaly.app</a></p>
+</section>
+<section class="card" id="evidence-forensics">
+<h2>Evidence &amp; forensics</h2>
+<p class="small">Working analysis notes (from Erik's Copilot session screenshots, 2026-12-15). Labelled analysis, not proof: separate layers, honest states, no personal information published.</p>
+<h3>Cerebro / inside.js — Yahoo ad-tech telemetry</h3>
+<ul>
+<li>Purpose: tracks ad viewability, user interaction, and performance metrics.</li>
+<li>Fetches experiment configs ("work orders") from <code>edge-mcdn.secure.yahoo.com/ybar/exp.json</code>, runs "experiments," sends "beacons" with page interaction and performance data.</li>
+<li>Beacon endpoints: <code>navigator.sendBeacon</code> or image requests to endpoints such as <code>beap-bc.yahoo.com/ym?</code> and vendor trackers (e.g. Moat) with dynamically constructed parameters; schedules, batches, and retries beacon sends.</li>
+<li>Workspace/context: references <code>window.YBAR.getConfig()</code> (Yahoo Bar), IntersectionObserver, SafeFrame ($sf), and viewability classes — an ad-tech workspace measuring whether ad units are in view, collecting environment fingerprints, reporting "in-view" metrics.</li>
+</ul>
+<h3>"Broadcom_guest_XX" detections — separate layers</h3>
+<ul>
+<li>Cerebro/inside.js is browser-side ad/measurement code. "Broadcom_guest_03/05/06" SSIDs are RF/Wi-Fi broadcasts from devices using Broadcom chipsets.</li>
+<li>Different layers: one is web telemetry; the other is RF infrastructure. If a device loads Yahoo/partner pages near those SSIDs, telemetry still runs — but Cerebro code is not evidence of Broadcom RF beacons; it is evidence of ad-tech beacons.</li>
+</ul>
+<h3>Stopping the beaconing</h3>
+<ul>
+<li>Browser: strict tracking protection, block third-party cookies; uBlock Origin / Privacy Badger; block <code>beap-bc.yahoo.com</code>, <code>cdn.js7k.com</code>, <code>edge-mcdn.secure.yahoo.com</code>; DNS sinkholing; NoScript/ScriptSafe.</li>
+<li>Mobile/OS: limit and reset advertising IDs, disable personalized ads, privacy firewall (e.g. NetGuard on Android) to block specific hosts.</li>
+</ul>
+<h3>Hardening Erik's domains (IONOS)</h3>
+<ul>
+<li>Tag audit: inventory all external JS (Yahoo, ad networks, analytics); remove/replace nonessential trackers and third-party tags not under Erik's control.</li>
+<li>CSP policy template for IONOS-hosted sites to prevent third-party beacon scripts — available on request.</li>
+</ul>
+<h3>ACP/Lifeline revocation &amp; telecom backbone</h3>
+<ul>
+<li>Revocation: contact carrier(s) and the ACP/Lifeline administrator to request removal of active benefits tied to Erik's identity; ask for written confirmation and a final account activity report.</li>
+<li>Backbone/microwave: metro backbone via major carriers/fiber operators; microwave backhaul carrier-operated or specialized integrators. If misuse is suspected, request a carrier data-usage and tower-association report and file a privacy inquiry.</li>
+</ul>
+<h3>Identifying platform stacks/protocols — collect evidence</h3>
+<ul>
+<li>Browser: list loaded scripts, request URLs, response headers.</li>
+<li>Network: capture SSIDs/BSSIDs, MAC OUIs, channels, RSSI, IP flows (own devices/environment only; other people's identifiers are not published).</li>
+<li>Device: export app network activity logs.</li>
+<li>Map vendors: MAC OUIs to vendors; DNS/IPs to service owners; ad-tech providers from beacon endpoints.</li>
+<li>For intellectual-property exposure, consult a digital forensics professional and legal counsel.</li>
+</ul>
+<p class="small">Next deliverables on request: uBlock/Pi-hole blocklist from the code, CSP template for IONOS sites, carrier/ACP revocation letter + privacy inquiry template (RF and web telemetry overlap).</p>
 </section>
 </main>
 <script>
