@@ -11,7 +11,7 @@ jobs:
       RF_FREQUENCY_MHZ: ${{ vars.RF_FREQUENCY_MHZ }}
       RF_RSRP_DBM: ${{ vars.RF_RSRP_DBM }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: RF embedded auto-tailor
