@@ -16,5 +16,5 @@ jobs:
         with: { python-version: "3.12" }
       - name: RF embedded auto-tailor
         run: python3 scripts/rf_embedded_tailor.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: rf-tailored-manifest, path: rf-tailored-manifest.json }
